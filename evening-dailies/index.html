@@ -323,6 +323,45 @@ li + li { border-top: 1px dashed color-mix(in srgb, var(--tone) 28%, transparent
 .item input:checked ~ .text { color: var(--muted); text-decoration: line-through; }
 .text { overflow-wrap: anywhere; }
 
+/* Events card: one-off tasks with real deadlines, kept across the daily reset */
+.event { padding: 10px 0 2px; }
+.event + .event { border-top: 1px solid color-mix(in srgb, var(--tone) 40%, transparent); margin-top: 8px; }
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+.event-when {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.event-when b { font-weight: 400; color: var(--tone); }
+.event[data-urgency="warn"] .event-when b { color: var(--gold); }
+.event[data-urgency="crit"] .event-when b { color: var(--crit); }
+.event[data-urgency="closed"] h3, .event[data-urgency="closed"] .event-when b { color: var(--muted); }
+.event-hint { font-style: italic; font-size: 15px; color: var(--muted); margin: 4px 0 2px; }
+.tag {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--muted);
+}
+.tag:empty { display: none; }
+li.locked .item { cursor: default; }
+li.locked .box, li.locked .text { opacity: .45; }
+
 /* Tiny countdown that sits beside one checklist item */
 li.has-timer { display: flex; align-items: center; gap: 8px; }
 li.has-timer .item { flex: 1; min-width: 0; }
@@ -638,6 +677,118 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     if (document.title !== title) document.title = title;
   }
 
+  // Infinity Nikki community events: one-off tasks with deadlines (times are US Eastern)
+  var EVENTS = [
+    { id: "sym", name: "Symphony of Memories", close: "2026-12-06T13:00:00-05:00",
+      hint: "Any one stage counts as an entry. Put your UID in the post.", items: [
+        { id: "ev-sym-1", text: "Stage 1, The First Note: describe Nikki in one word and share a treasured picture or story", open: "2026-11-23T13:00:00-05:00" },
+        { id: "ev-sym-2", text: "Stage 2, Our Melody: write new lyrics or a melody for Nikki", open: "2026-11-27T13:00:00-05:00" },
+        { id: "ev-sym-3", text: "Stage 3: task not announced yet", open: "2026-12-01T13:00:00-05:00" },
+        { id: "ev-sym-4", text: "Stage 4: task not announced yet", open: "2026-12-04T13:00:00-05:00" }
+      ]},
+    { id: "drive", name: "Driving Ace Training Plan", close: "2026-12-30T13:00:00-05:00",
+      hint: "Any one stage enters you in the draw. Put your UID in the post.", items: [
+        { id: "ev-drive-1", text: "Stage 1, License Unlocked: share your driver's license and the moment you earned it", open: "2026-11-27T13:00:00-05:00" },
+        { id: "ev-drive-2", text: "Stage 2: task not announced yet", open: "2026-12-04T13:00:00-05:00" },
+        { id: "ev-drive-3", text: "Stage 3: task not announced yet", open: "2026-12-11T13:00:00-05:00" },
+        { id: "ev-drive-4", text: "Stage 4: task not announced yet", open: "2026-12-18T13:00:00-05:00" },
+        { id: "ev-drive-5", text: "Stage 5: task not announced yet", open: "2026-12-24T13:00:00-05:00" }
+      ]},
+    { id: "raffle", name: "3.0 Activity Raffle", close: "2027-01-05T13:00:00-05:00",
+      hint: "Post screenshots with the task number and your UID. One or more tasks enters you; 10 community points.", items: [
+        { id: "ev-raffle-1", text: "Task 1: use the Veiling ability to bind with a work of art and take one photo", open: "2026-11-27T13:00:00-05:00" },
+        { id: "ev-raffle-2", text: "Task 2: plan your class schedule once (UID visible, lower-left of the screenshot)", open: "2026-11-27T13:00:00-05:00" },
+        { id: "ev-raffle-3", text: "Task 3: take a photo with an NPC at the birthday party", open: "2026-11-27T13:00:00-05:00" },
+        { id: "ev-raffle-4", text: "Task 4: complete one ability assessment at Cicia Academy (UID visible, lower-left)", open: "2026-11-27T13:00:00-05:00" }
+      ]},
+    { id: "style", name: "Of Yesterday and Tomorrow Styling Contest", close: "2027-01-05T13:00:00-05:00",
+      hint: "Create a look for the theme that is open now. Put your UID in the text. 10 community points, once.", items: [
+        { id: "ev-style-1", text: "Theme 1 look", open: "2026-11-27T13:00:00-05:00", until: "2026-12-05T13:00:00-05:00" },
+        { id: "ev-style-2", text: "Theme 2 look", open: "2026-12-05T13:00:00-05:00", until: "2026-12-11T13:00:00-05:00" },
+        { id: "ev-style-3", text: "Theme 3 look", open: "2026-12-11T13:00:00-05:00", until: "2026-12-17T13:00:00-05:00" },
+        { id: "ev-style-4", text: "Theme 4 look", open: "2026-12-17T13:00:00-05:00", until: "2026-12-23T13:00:00-05:00" },
+        { id: "ev-style-5", text: "Theme 5 look", open: "2026-12-23T13:00:00-05:00", until: "2026-12-29T13:00:00-05:00" },
+        { id: "ev-style-6", text: "Theme 6 look", open: "2026-12-29T13:00:00-05:00", until: "2027-01-05T13:00:00-05:00" }
+      ]}
+  ];
+  var EV_KEY = "evening-dailies-events-v1";
+  var EV_SEC = "nikki-events";
+  var evState = { checks: { "ev-sym-1": true } }; // Stage 1 was already submitted
+  try {
+    var er = JSON.parse(localStorage.getItem(EV_KEY) || "null");
+    if (er && er.checks) evState = er;
+  } catch (e) {}
+  function saveEv() {
+    try { localStorage.setItem(EV_KEY, JSON.stringify(evState)); } catch (e) {}
+  }
+  function ms(iso) { return new Date(iso).getTime(); }
+  function longDate(t) {
+    return new Date(t).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function shortDate(t) {
+    return new Date(t).toLocaleString(undefined, { month: "short", day: "numeric" });
+  }
+  function leftText(m) {
+    var d = Math.floor(m / 86400000), h = Math.floor((m % 86400000) / 3600000), mi = Math.floor((m % 3600000) / 60000);
+    return d > 0 ? d + "d " + h + "h" : (h > 0 ? h + "h " + mi + "m" : mi + "m");
+  }
+  function setText(el, txt) { if (el.textContent !== txt) el.textContent = txt; }
+
+  var evCard = document.createElement("section");
+  evCard.className = "group";
+  evCard.id = "group-" + EV_SEC;
+  evCard.setAttribute("data-tone", "nikki");
+  (function () {
+    var html = '<div class="group-head" id="head-' + EV_SEC + '" data-sec="' + EV_SEC + '" role="button" tabindex="0"' +
+      ' aria-expanded="true" aria-controls="body-' + EV_SEC + '"><h2>Nikki Events' +
+      '<span class="note">Discord, with deadlines</span></h2><span class="head-right">' +
+      '<span class="pill" id="pill-' + EV_SEC + '"></span><span class="chev" aria-hidden="true"></span></span></div>' +
+      '<div class="group-body" id="body-' + EV_SEC + '">';
+    EVENTS.forEach(function (ev) {
+      html += '<div class="event" id="event-' + ev.id + '"><h3>' + ev.name + '</h3>' +
+        '<p class="event-when" id="when-' + ev.id + '"></p><p class="event-hint">' + ev.hint + '</p><ul>';
+      ev.items.forEach(function (it) {
+        html += '<li id="li-' + it.id + '"><label class="item" for="' + it.id + '"><input type="checkbox" id="' + it.id + '">' +
+          '<span class="box">' + CHECK + '</span><span class="text">' + it.text + '</span>' +
+          '<span class="tag" id="tag-' + it.id + '"></span></label></li>';
+      });
+      html += "</ul></div>";
+    });
+    evCard.innerHTML = html + "</div>";
+  })();
+  groupsEl.insertBefore(evCard, document.getElementById("group-wind"));
+
+  function paintEvents(now) {
+    var soonest = 0;
+    EVENTS.forEach(function (ev) {
+      var close = ms(ev.close), closed = now >= close, left = close - now;
+      var box = document.getElementById("event-" + ev.id);
+      box.setAttribute("data-urgency", closed ? "closed" : (left <= 86400000 ? "crit" : (left <= 3 * 86400000 ? "warn" : "ok")));
+      var when = document.getElementById("when-" + ev.id);
+      var html = closed ? "<b>Closed</b> " + longDate(close) : "Closes " + longDate(close) + " &middot; <b>" + leftText(left) + " left</b>";
+      if (when.getAttribute("data-v") !== html) { when.innerHTML = html; when.setAttribute("data-v", html); }
+      if (!closed && (!soonest || close < soonest)) soonest = close;
+      ev.items.forEach(function (it) {
+        var input = document.getElementById(it.id);
+        var on = !!evState.checks[it.id];
+        var opened = now >= ms(it.open);
+        var ended = closed || (it.until ? now >= ms(it.until) : false);
+        var locked = !on && (!opened || ended);
+        input.checked = on;
+        input.disabled = locked;
+        document.getElementById("li-" + it.id).classList.toggle("locked", locked);
+        var tag = "";
+        if (!on) {
+          if (!opened) tag = "opens " + shortDate(ms(it.open));
+          else if (ended) tag = "closed";
+          else if (it.until) tag = "until " + shortDate(ms(it.until));
+        }
+        setText(document.getElementById("tag-" + it.id), tag);
+      });
+    });
+    setText(document.getElementById("pill-" + EV_SEC), soonest ? "next: " + leftText(soonest - now) : "all closed");
+  }
+
   function dailyDone() {
     var n = 0;
     SECTIONS.forEach(function (sec) {
@@ -661,6 +812,9 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       document.getElementById("group-" + sec.id).classList.toggle("collapsed", shut);
       document.getElementById("head-" + sec.id).setAttribute("aria-expanded", shut ? "false" : "true");
     });
+    var evShut = !!state.collapsed[EV_SEC];
+    evCard.classList.toggle("collapsed", evShut);
+    document.getElementById("head-" + EV_SEC).setAttribute("aria-expanded", evShut ? "false" : "true");
     var done = dailyDone();
     document.getElementById("count").textContent = done + " of " + dailyTotal + " dailies";
     document.getElementById("fill").style.width = (100 * done / dailyTotal) + "%";
@@ -686,6 +840,12 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   groupsEl.addEventListener("change", function (e) {
     var t = e.target;
     if (!t || t.type !== "checkbox") return;
+    if (t.id.indexOf("ev-") === 0) { // event tasks live outside the daily state
+      if (t.checked) evState.checks[t.id] = true; else delete evState.checks[t.id];
+      saveEv();
+      paintEvents(Date.now());
+      return;
+    }
     var now = Date.now();
     if (t.checked) state.checks[t.id] = true; else delete state.checks[t.id];
     if (dailyDone() === dailyTotal) pause(now); // all dailies ticked: stop the clock
@@ -824,6 +984,7 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     status.classList.toggle("done", allDone);
 
     paintCrop(now);
+    paintEvents(now);
 
     var next = new Date(now);
     next.setHours(RESET_HOUR, 0, 0, 0);
