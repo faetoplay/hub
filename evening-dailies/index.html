@@ -446,7 +446,7 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   <div class="bar">
     <div class="head">
       <span>Tonight's progress</span>
-      <span class="count" id="count">0 of 21 dailies</span>
+      <span class="count" id="count">0 of 25 dailies</span>
     </div>
     <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
     <div class="timers">
@@ -508,10 +508,14 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       ["a-weekly", "Do 1 weekly event"],
       ["a-cafe", "Run cafe (do Nikki dailies while you wait)"]
     ]},
-    { id: "nikki", name: "Infinity Nikki", tone: "nikki", note: "swiftest", daily: true, items: [
+    { id: "nikki", name: "Infinity Nikki", tone: "nikki", note: "game and Discord", daily: true, items: [
       ["n-wishes", "Daily Wishes to 500 points"],
       ["n-energy", "Spend Vital Energy"],
-      ["n-claim", "Claim rewards"]
+      ["n-claim", "Claim rewards"],
+      ["n-dc-checkin", "Discord: check in (task channel)"],
+      ["n-dc-post", "Discord: send 1 message in any channel"],
+      ["n-dc-react", "Discord: react or reply 4 times, 10 seconds apart"],
+      ["n-dc-shot", "Discord: post Daily Wishes screenshot in the Check-In channel"]
     ]},
     { id: "wind", name: "Wind down", tone: "wind", note: "at 11:30pm", daily: false, items: [
       ["w-logoff", "Finish current activity and log off"],
