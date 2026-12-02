@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aniimo Season 1 Wrap-Up Checklist · FaetoPlay</title>
-<meta name="description" content="What to claim, spend and finish in Aniimo before Season 1 &quot;Departure with the Wind&quot; ends on December 9 — and what safely carries over to Season 2.">
+<meta name="description" content="What to claim, spend and finish in Aniimo before Season 1 &quot;Departure with the Wind&quot; ends, and what stays for Season 2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -361,7 +361,8 @@
 
 /* All three servers end at the same instant: Europe Dec 9 23:00 UTC+0,
    Americas Dec 9 19:00 UTC-4, Apac Dec 10 07:00 UTC+8 — 6:00 PM Eastern on Dec 9.
-   The page shows it in the reader's own time zone. */
+   Write times here with an offset; the page shows every one of them in the
+   reader's own time zone, so never type a clock time into a title or note. */
 const BANNER = {
   id:    "2026-12-aniimo-s1-wrap-up",   // change this every season; it resets checkmarks
   name:  "Season 1 Wrap-Up",
@@ -393,12 +394,17 @@ const STORY_LEDE  = "";
    requires, deadline, unlockDay, soft, target, link, tab, items (optional).
    The full field guide is in the comment block of nikki-banner-checklist.html. */
 
+/* Every time on the page is shown in the visitor's own time zone. localWhen() turns
+   an instant into e.g. "6:00 PM EST on Dec 9". */
+const localWhen = d => new Date(d).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"}) +
+  " on " + new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+
 /* Pinned reminders — no checkbox, no saved state. */
 const REMINDERS = [
   { title:"Holo-Battle Sim is the one mode whose unclaimed rewards are not mailed to you. Claim them yourself.",
-    cadence:"by 6:00 PM ET on Dec 9" },
+    cadence:"by " + localWhen(BANNER.end) },
   { title:"Operation: Egg Heist closes for rank settlement half an hour before the season ends.",
-    cadence:"5:30 PM ET on Dec 9" },
+    cadence:localWhen(HEIST_END) },
   { title:"Short on time? Everything in the “Staying for Season 2” card can wait until after the update.",
     cadence:"no deadline" }
 ];
@@ -428,8 +434,7 @@ const PLANT_END = new Date(new Date(BANNER.end) - SEEDS.craftDays * 86400000);
 function seedNote(){
   const perDay = Math.round(SEEDS.plots * 1440 / SEEDS.minutes);
   const left   = Math.max(0, Math.ceil((PLANT_END - Date.now()) / 60000 / SEEDS.minutes) * SEEDS.plots);
-  const until  = PLANT_END.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
-                 PLANT_END.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  const until  = localWhen(PLANT_END);
   if (!left) return "The planting window has closed. Craft with what you've harvested.";
   return "About " + perDay + " seeds of each a day (one every " + SEEDS.minutes + " minutes per plot, " +
     perDay * 2 * SEEDS.beans + " Weird Jelly Beans a day for both). To run until " + until +
@@ -510,7 +515,7 @@ const TASKS = [
   // lists the event as Sep 20 – Dec 9, 2026 and as a Petal source.
   { title:"Finish Tracing the Trail: The Shadow of Legend",
     group:"Going away with Season 1", tab:"Irisalis", type:"unique", startBy:3,
-    note:"Limited-time event that pays Irisalis Petals. Listed as ending Dec 9. It isn't in the wrap-up notice, so check the in-game timer." },
+    note:"Limited-time event that pays Irisalis Petals. Listed as ending with Season 1. It isn't in the wrap-up notice, so check the in-game timer." },
 
   // --- Homeland — Magical Wonder Night (§4) -----------------------------------------------------
   { title:"Redeem the season furniture you want",
@@ -646,7 +651,7 @@ if (BANNER.endLabel)  document.getElementById("endLabel").textContent  = BANNER.
 document.getElementById("daysLeft").firstChild.textContent = Math.floor(bannerDaysLeft);
 document.getElementById("endsOn").firstChild.textContent =
   bannerEnd.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
-  bannerEnd.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  bannerEnd.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
 document.getElementById("track").style.width =
   Math.min(100, Math.max(0, (1 - bannerDaysLeft/totalDays) * 100)) + "%";
 
@@ -874,7 +879,7 @@ function row(t, opts){
       meta.innerHTML =
         '<span' + (t.slack <= 0 ? ' class="hot"' : '') + '>' + startTxt + '</span>' +
         ' · <span>' + Math.floor(Math.max(0,t.left)) + 'd left</span>' +
-        (t.deadline ? ' <span>(ends ' + fmt(t.deadline) + ')</span>' : '');
+        (t.deadline ? ' <span>(ends ' + fmt(t.deadline) + ', ' + new Date(t.deadline).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}) + ')</span>' : '');
     }
     if (t.link && t.link.href){
       const a = document.createElement("a");
