@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniimo Season 1 Wrap-Up Checklist · FaetoPlay</title>
+<meta name="description" content="What to claim, spend and finish in Aniimo before Season 1 &quot;Departure with the Wind&quot; ends on December 9 — and what safely carries over to Season 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Palette sampled from the "Whisperwake Isles Expedition" key art: shallow-water
+     aqua and sea blue for the ground, frosted white for the cards, the title's
+     ice-blue glow for headings, the jellyfish's coral for urgency. Every colour on
+     the page derives from this block, so retheming is just these tokens and ART. */
+  :root{
+    --art:url("aniimo-s1-bg.jpg");
+    --ink:#16345C;             /* deep-water navy: body text */
+    --dim:#4F6788;
+    --sea:#1E8FDB;             /* sea blue: links, checkboxes, bars */
+    --sea-deep:#0F62AE;
+    --aqua:#5ED3E6;
+    --ice:#D6EEFF;             /* the title's ice blue */
+    --glass:rgba(255,255,255,.84);
+    --pane:rgba(222,243,255,.92);   /* tab panes and the active tab */
+    --well:rgba(30,143,219,.08);
+    --alarm:#D6335C;           /* coral */
+    --line:rgba(22,84,150,.16);
+    --edge:rgba(255,255,255,.9);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--ink);
+    font:400 17px/1.6 Nunito,system-ui,sans-serif;
+    padding:0 24px 96px;
+    background:#BFE6F2;
+    min-height:100vh;
+  }
+  /* The art, twice: sharp in the hero, and blurred behind the whole page so the
+     cards float on the same water. A fixed element rather than
+     background-attachment:fixed, which iOS ignores. */
+  .sky{position:fixed;inset:-48px;z-index:-1;background:var(--art) center/cover no-repeat;filter:blur(26px) saturate(1.15)}
+  .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(226,246,255,.18),rgba(226,246,255,.42))}
+
+  .wrap{max-width:1120px;margin:0 auto}
+  a{color:var(--sea-deep)}
+  :focus-visible{outline:3px solid var(--sea);outline-offset:3px;border-radius:6px}
+
+  .back{
+    display:inline-block;margin:26px 0 14px;font-size:14px;font-weight:700;color:var(--sea-deep);text-decoration:none;
+    background:var(--glass);border:1px solid var(--edge);border-radius:999px;padding:5px 14px;
+  }
+  .back:hover{color:var(--ink)}
+
+  /* Hero: the key art in a white frame, the page title sitting where the event
+     title sits on the original. */
+  .hero{
+    position:relative;width:100%;aspect-ratio:884/553;max-height:440px;
+    border:4px solid var(--edge);border-radius:26px;overflow:hidden;
+    background:var(--art) center 32%/cover no-repeat;
+    box-shadow:0 14px 40px rgba(15,98,174,.28);
+  }
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,120,205,.62) 0%,rgba(24,120,205,.18) 34%,transparent 58%)}
+  h1{
+    position:absolute;z-index:1;left:0;right:0;bottom:0;margin:0;padding:0 16px 18px;text-align:center;
+    font-family:Fredoka,'Nunito',system-ui,sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(27px,7.6vw,60px);line-height:1.02;letter-spacing:.045em;
+    background:linear-gradient(180deg,#FFFFFF 30%,var(--ice) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(46,140,228,.95)) drop-shadow(0 0 12px rgba(30,120,225,.75));
+  }
+  .sub{
+    color:var(--dim);margin:14px 0 22px;font-size:15px;font-weight:600;text-align:center;
+    background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:9px 16px;
+  }
+
+  /* Season status card */
+  .status,.tile,.card,.spine{
+    background:var(--glass);border:1px solid var(--edge);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 6px 22px rgba(15,98,174,.12);
+  }
+  .status{border-radius:20px;padding:26px;display:flex;flex-wrap:wrap;gap:24px 44px;align-items:flex-end}
+  .big{font-family:Fredoka,sans-serif;font-weight:700;font-size:60px;line-height:.9;color:var(--sea-deep)}
+  .big small,.stat small{
+    display:block;font-family:Nunito,sans-serif;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--dim);margin-bottom:9px;font-weight:700;
+  }
+  .stat{font-family:'DM Mono',monospace;font-size:19px;color:var(--ink)}
+  .track{height:6px;background:var(--well);border-radius:3px;margin-top:22px;width:100%;overflow:hidden}
+  .track > i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--sea),var(--aqua))}
+
+  /* Dashboard: compact tiles under the status card. */
+  .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:14px}
+  .tile{border-radius:18px;padding:14px 18px 12px;display:flex;flex-direction:column;min-width:0}
+  .tile > header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .tile > header .name{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;color:var(--sea-deep)}
+  .tile > header .when{font-family:'DM Mono',monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+  .tile > header .when.hot{color:var(--alarm)}
+  .tile ul{margin:0}
+  .tile li.task{padding:8px 0;gap:11px}
+  .tile li.task .title{font-size:14.5px}
+  .tile li.task .note{font-size:13px;margin-top:1px}
+  .tile .meta{margin-top:3px}
+  .tile .disclose{font-size:12.5px}
+  .tile.weekly{border-left:4px solid var(--sea)}
+  /* Reminder rows inside a tile. */
+  .tile .rem{border-top:1px solid var(--line);padding:9px 0;font-size:14.5px;line-height:1.45}
+  .tile .rem:first-of-type{border-top:0}
+  .tile .rem .due{display:block;font-family:'DM Mono',monospace;font-size:12px;color:var(--alarm);margin-top:2px}
+  .tile .rem a.due{text-decoration:underline;text-underline-offset:3px}
+  .tile .rem a.due:hover{color:var(--sea-deep)}
+  /* Coming-up rows. */
+  .tile .up{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+  .tile .up:first-of-type{border-top:0}
+  .tile .up .d{font-family:'DM Mono',monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+  .tile .up .d.hot{color:var(--alarm)}
+  .tile .up .where{color:var(--dim);font-size:12.5px}
+  .tile .none{color:var(--dim);font-size:14px;font-style:italic;padding:6px 0}
+
+  /* Two-column body: story spine on the left, everything else on the right. */
+  .cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;margin-top:34px;align-items:start}
+  .cols.nostory{grid-template-columns:minmax(0,1fr)}   /* nothing in STORY_GROUP → one column */
+
+  h2{
+    font-family:Fredoka,sans-serif;font-weight:600;font-size:14px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+    margin:0 0 4px;display:flex;align-items:center;gap:12px;
+  }
+  h2 .count{font-family:'DM Mono',monospace;font-size:12.5px;letter-spacing:0;margin-top:0}
+  h2.sec2{margin-top:34px}
+  .colnote{color:var(--ink);font-size:13px;margin:0 0 14px;font-family:'DM Mono',monospace;opacity:.8}
+
+  .card{border-radius:18px;padding:2px 20px 8px;margin-bottom:12px}
+  .card > header{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:15px 0 9px;flex-wrap:wrap;
+  }
+  .card > header .name{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;color:var(--sea-deep)}
+  .card > header .when{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim);white-space:nowrap}
+  .card > header .when.hot{color:var(--alarm)}
+
+  ul{list-style:none;margin:0;padding:0}
+  li.task{border-top:1px solid var(--line);display:flex;gap:14px;padding:13px 0;align-items:flex-start}
+  li.task input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;
+    width:23px;height:23px;margin:1px 0 0;border:2px solid var(--sea);
+    background:#fff;cursor:pointer;border-radius:8px;transition:background .15s ease;
+  }
+  li.task input:hover{border-color:var(--sea-deep)}
+  li.task input:checked{background:var(--sea);border-color:var(--sea)}
+  li.task input:checked::after{content:"✓";display:block;color:#fff;font-size:15px;line-height:19px;text-align:center;font-weight:700}
+  .body{flex:1;min-width:0}
+  .title{font-weight:700;font-size:15.5px}
+  .note{color:var(--dim);font-size:14px;margin-top:3px}
+  .meta{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim);margin-top:6px}
+  .meta .hot{color:var(--alarm)}
+  li.task.done .title,li.task.done .note{opacity:.45;text-decoration:line-through}
+  li.task.done .meta{opacity:.45}
+  li.task.locked .title{color:var(--dim)}
+  li.task.locked input:disabled{cursor:not-allowed;opacity:.5;border-style:dashed;border-color:var(--alarm)}
+  li.task.locked input:disabled:hover{border-color:var(--alarm)}
+
+  /* Counters — for open-ended grinds where one checkbox says nothing. */
+  .count{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .count input[type=number]{
+    appearance:textfield;-moz-appearance:textfield;width:76px;
+    font:500 14px 'DM Mono',monospace;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:9px;padding:5px 8px;
+  }
+  .count input[type=number]::-webkit-inner-spin-button,
+  .count input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .count input[type=number]:focus{border-color:var(--sea)}
+  .count .of{font-family:'DM Mono',monospace;font-size:13px;color:var(--dim)}
+  .count .bar{flex:1 1 120px;height:5px;background:var(--well);border-radius:3px;overflow:hidden;min-width:80px}
+  .count .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--aqua))}
+  li.task.done .count{opacity:.45}
+
+  /* Tabbed cards: a vertical rail of tabs beside the pane on wide screens, the
+     active one fused into the pane's left edge. Under 700px the same sections
+     become an accordion (see card()). */
+  .tabbed{margin:8px 0 10px;display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start}
+  .rail{display:flex;flex-direction:column;gap:3px;padding:10px 0 10px 4px;position:relative;z-index:1}
+  .rail button{
+    font:700 13.5px Nunito,sans-serif;text-align:left;background:var(--well);color:var(--dim);
+    border:1px solid var(--line);border-right:1px solid var(--sea);border-radius:12px 0 0 12px;
+    padding:9px 12px 9px 14px;margin-right:-1px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  }
+  .rail button:hover{color:var(--sea-deep);border-color:var(--sea)}
+  .rail button[aria-selected=true]{
+    color:var(--ink);background:#DEF3FF;border-color:var(--sea);border-right-color:#DEF3FF;
+  }
+  .rail button small{font:400 11.5px 'DM Mono',monospace;white-space:nowrap}
+  .tabpane{border:1px solid var(--sea);border-radius:0 14px 14px 14px;background:#DEF3FF;padding:4px 18px 8px;min-height:100%}
+  .tabpane li.task:first-child{border-top:0}
+  .tabpane .items ul{padding-left:30px}
+
+  /* Accordion (narrow screens). */
+  .acc{margin:8px 0 10px;border:1px solid var(--sea);border-radius:14px;overflow:hidden}
+  .acc > section + section{border-top:1px solid var(--line)}
+  .acc > section > button{
+    width:100%;font:700 14px Nunito,sans-serif;text-align:left;background:var(--well);color:var(--dim);
+    border:0;padding:11px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  }
+  .acc > section > button:hover{color:var(--sea-deep)}
+  .acc > section[open] > button{color:var(--ink);background:var(--pane)}
+  .acc > section > button small{font:400 11.5px 'DM Mono',monospace}
+  .acc > section > .accbody{background:var(--pane);padding:0 16px 8px}
+  .acc .items ul{padding-left:22px}
+  .tabbar{display:flex;justify-content:flex-end;padding:8px 0 2px}
+  .tabbar + ul li.task:first-child{border-top:0}
+  .pageall{margin-left:auto;letter-spacing:0;text-transform:none}
+  .checkall{color:var(--dim)}
+  .checkall:hover{color:var(--sea-deep)}
+
+  /* Item lists — sub-checkboxes behind a disclosure. */
+  .items{margin-top:6px}
+  .items > .itemhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .items .bar{flex:1 1 120px;height:5px;background:var(--well);border-radius:3px;overflow:hidden;min-width:80px}
+  .items .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--aqua))}
+  .items .of{font-family:'DM Mono',monospace;font-size:13px;color:var(--dim)}
+  .items .disclose{margin-left:0}
+  .items ul{margin:8px 0 2px;columns:2 220px;column-gap:28px}
+  .items li{
+    break-inside:avoid;display:flex;gap:9px;align-items:flex-start;
+    font-size:14px;padding:4px 0;color:var(--ink);border:0;
+  }
+  .items li input{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:17px;height:17px;margin:3px 0 0;
+    border:2px solid var(--sea);border-radius:5px;background:#fff;cursor:pointer;
+  }
+  .items li input:hover{border-color:var(--sea-deep)}
+  .items li input:checked{background:var(--sea);border-color:var(--sea)}
+  .items li input:checked::after{content:"✓";display:block;color:#fff;font-size:11px;line-height:13px;text-align:center;font-weight:700}
+  .items li.on span{opacity:.5;text-decoration:line-through}
+  li.task.done .items{opacity:.45}
+
+  .maplink{
+    font:700 12.5px Nunito,sans-serif;color:var(--sea-deep);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap;background:#fff;
+  }
+  .maplink:hover{border-color:var(--sea)}
+
+  /* Permanent goals — no deadline, so no urgency colouring anywhere on the card. */
+  .card.soft > header .when{color:var(--dim)}
+  .card.soft{border-style:dashed;border-color:var(--sea)}
+
+  /* Collapsed lock line — replaces a run of locked rows with one summary. */
+  .locked-line{
+    border-top:1px solid var(--line);padding:12px 0 6px;
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    font-size:14px;color:var(--dim);
+  }
+  .locked-line .why{color:var(--alarm)}
+  .disclose{
+    font:700 13px Nunito,sans-serif;background:none;border:0;padding:0;margin-left:auto;
+    color:var(--sea-deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  }
+  .disclose:hover{color:var(--ink)}
+
+  /* A group where nothing is actionable yet doesn't earn a card. */
+  .pending{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding:12px 20px;border:1px dashed var(--sea);border-radius:14px;background:var(--glass);
+    margin-bottom:10px;font-size:14px;color:var(--dim);
+  }
+  .pending .name{font-weight:700;color:var(--ink);font-size:15px}
+  .pending .why{color:var(--alarm)}
+
+  /* Story spine */
+  .spine{border-radius:18px;padding:2px 20px 10px}
+  .spine li.task:first-child{border-top:0}
+  .spine .opens{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--sea-deep);margin-top:4px}
+  .spine .opens.was{color:var(--dim)}
+  .spine li.task.locked .opens{color:var(--dim)}
+  .spinefoot{color:var(--ink);font-size:13.5px;margin:0 0 9px;line-height:1.5}
+
+  .cardright{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-left:auto}
+  .cardright .of{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--dim)}
+  .cardright .disclose{margin-left:0}
+  .tile .cardright{gap:10px;row-gap:2px}
+  .card.closed{padding-bottom:2px}
+  .card.closed > header{padding-bottom:13px}
+  .optional{
+    font-family:'DM Mono',monospace;font-size:11.5px;font-weight:400;
+    color:var(--dim);margin-left:9px;letter-spacing:.04em;
+  }
+
+  /* Expired */
+  .expired{margin-top:26px;background:var(--glass);border:1px solid var(--edge);border-radius:14px;padding:4px 18px}
+  .expired > button{
+    font:700 13px Nunito,sans-serif;background:none;border:0;padding:8px 0;
+    color:var(--dim);cursor:pointer;display:flex;gap:9px;align-items:center;width:100%;
+  }
+  .expired > button:hover{color:var(--sea-deep)}
+  .expired ul{padding-bottom:8px}
+  .expired li.task{opacity:.6}
+
+  .toolbar{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  button.action{
+    font:700 14px Nunito,sans-serif;background:var(--glass);color:var(--sea-deep);
+    border:1px solid var(--edge);border-radius:999px;padding:9px 20px;cursor:pointer;
+  }
+  button.action:hover{color:var(--ink);border-color:var(--sea)}
+  .saved{color:var(--ink);font-size:13px;font-family:'DM Mono',monospace;align-self:center}
+  footer{margin-top:28px;color:var(--ink);font-size:13.5px;line-height:1.55}
+
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:860px){
+    .cols{grid-template-columns:1fr;gap:34px}
+    body{padding:0 14px 80px}
+  }
+  @media (max-width:520px){
+    .big{font-size:50px} .status{gap:20px 28px;padding:20px}
+    .hero{border-radius:20px;border-width:3px} h1{padding-bottom:12px}
+    .card{padding:2px 16px 8px}
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+
+  <a class="back" href="index.html">← FaetoPlay</a>
+  <div class="hero">
+    <h1 id="bannerName">Season Checklist</h1>
+  </div>
+  <p class="sub" id="bannerDates"></p>
+
+  <div class="status">
+    <div class="big" id="daysLeft">—<small id="daysLabel">Days left in season</small></div>
+    <div class="stat" id="endsOn">—<small id="endLabel">Season ends</small></div>
+    <div class="stat" id="doneCount">—<small>Must-dos done</small></div>
+    <div class="track"><i id="track" style="width:0%"></i></div>
+  </div>
+
+  <div id="dash" class="dash"></div>
+
+  <div class="cols">
+    <section id="storyCol"></section>
+    <section id="groupCol"></section>
+  </div>
+
+  <div id="expired"></div>
+
+  <div class="toolbar">
+    <button class="action" id="uncheck">Clear all checkmarks</button>
+    <span class="saved">Progress saves in this browser only.</span>
+  </div>
+
+  <footer>FaetoPlay · Fan-made. Not affiliated with Pawprint Interactive Entertainment. Aniimo artwork © its owner.</footer>
+</div>
+
+<script>
+/* ============================================================
+   EDIT EVERYTHING BETWEEN THE ==== LINES. Nothing below needs
+   touching. Same engine and task fields as nikki-banner-checklist.html.
+   ============================================================ */
+
+/* All three servers end at the same instant: Europe Dec 9 23:00 UTC+0,
+   Americas Dec 9 19:00 UTC-4, Apac Dec 10 07:00 UTC+8 — 6:00 PM Eastern on Dec 9.
+   The page shows it in the reader's own time zone. */
+const BANNER = {
+  id:    "2026-12-aniimo-s1-wrap-up",   // change this every season; it resets checkmarks
+  name:  "Season 1 Wrap-Up",
+  start: "2026-12-02T18:00-05:00",      // one week out; the wrap-up notice went up Dec 2
+  end:   "2026-12-09T18:00-05:00",      // Season 1 ends
+  resetNote: "",                        // e.g. "Daily reset 5:00 AM ET"; "" hides it
+  kind:      "Season 1 “Departure with the Wind”",
+  daysLabel: "Days until Season 1 ends",
+  endLabel:  "Season 1 ends",
+  remindersLabel: "Before Season 2",    // heading on the reminders tile
+  comingUpNote:   "everything else ends with Season 1",
+  // Two cards. Dated tasks go in the "Going away" card; tasks marked soft:true go in
+  // the "Staying" card, never expire, and stay out of the must-do tally. Each row's
+  // tab is its dropdown section inside the card.
+  loseLabel: "The checklist",
+  loseNote:  "Two cards: what leaves with Season 1, and what you keep",
+  softLabel: "continues in S2"
+};
+
+/* Operation: Egg Heist closes 30 minutes before the season does. */
+const HEIST_END = "2026-12-09T17:30-05:00";
+
+/* No sequential chain this season, so the left column hides itself. */
+const STORY_GROUP = "Main story";
+const PINNED_GROUPS = [];   // the claims that are lost for good lead the page
+const STORY_LEDE  = "";
+
+/* Task fields: title, group, startBy (required); type, note, id, short, gate,
+   requires, deadline, unlockDay, soft, target, link, tab, items (optional).
+   The full field guide is in the comment block of nikki-banner-checklist.html. */
+
+/* Pinned reminders — no checkbox, no saved state. */
+const REMINDERS = [
+  { title:"Holo-Battle Sim is the one mode whose unclaimed rewards are not mailed to you. Claim them yourself.",
+    cadence:"by 6:00 PM ET on Dec 9" },
+  { title:"Operation: Egg Heist closes for rank settlement half an hour before the season ends.",
+    cadence:"5:30 PM ET on Dec 9" },
+  { title:"Short on time? Everything in the “Staying for Season 2” card can wait until after the update.",
+    cadence:"no deadline" }
+];
+
+/* Weekly tasks. Empty here: the wrap-up notice doesn't list any. Add
+   { title, note, optional } rows and a "This week" tile appears. */
+const WEEKLY = [];
+
+/* Source for every row: the Dec 2, 2026 "Season 1 'Departure with the Wind' Wrap-Up"
+   notice on the Aniimo official site. The startBy runways are estimates — set them
+   to your own pace.
+
+   Two halves:
+     1. FINISH NOW OR LOSE OUT — dated rows. The notice says the thing closes,
+        expires, is removed, or becomes unavailable when Season 1 ends.
+     2. STILL COLLECTABLE IN SEASON 2 — soft:true rows. The notice says it carries
+        over, stays usable, or is mailed to you. */
+const TASKS = [
+
+  // ==========================================================================
+  //  1. FINISH NOW OR LOSE OUT
+  // ==========================================================================
+
+  // --- Holo-Battle Sim (notice §7) --------------------------------------------
+  { title:"Holo-Battle Sim — claim every reward",
+    group:"Going away with Season 1", tab:"Holo-Battle Sim", type:"unique", startBy:1,
+    note:"Not mailed. Anything left unclaimed when the screen closes is gone." },
+
+  // --- In-Game Mail (§9) --------------------------------------------------------
+  { title:"Claim every attachment sitting in your mail",
+    group:"Going away with Season 1", tab:"In-Game Mail", type:"unique", startBy:1,
+    note:"Some Season 1 mail expires when the season ends." },
+
+  // --- Operation: Egg Heist (§5) — closes 30 min early ---------------------------
+  { title:"Push your rank before settlement",
+    group:"Going away with Season 1", tab:"Operation: Egg Heist", type:"unique", startBy:5, deadline:HEIST_END,
+    note:"Your Season 2 starting rank comes from where you finish. Egg Emperor or Egg Heist Master starts at Pro Egg Snatcher IV. Expert Egg Raider or Elite Egg Seeker starts at Rising Egg Scout III. Everything below starts at Rookie Egg Hunter III." },
+
+  { title:"Farm the Season 1 exclusive Collectibles you still want",
+    group:"Going away with Season 1", tab:"Operation: Egg Heist", type:"unique", startBy:5, deadline:HEIST_END,
+    note:"They stop dropping in regular play. They do come back, but only in limited-time events until Season 3 adds a permanent source." },
+
+  { title:"Finish S1 Part 2: Season Challenge",
+    group:"Going away with Season 1", tab:"Operation: Egg Heist", type:"unique", startBy:4, deadline:HEIST_END,
+    note:"Ends and is removed with Season 1." },
+
+  // --- Season Hub (§1) -------------------------------------------------------------
+  { title:"Finish the Season Achievement objectives you're close on",
+    group:"Going away with Season 1", tab:"Season Hub", type:"unique", startBy:5,
+    note:"The page closes with the season, so anything unfinished pays nothing." },
+
+  { title:"Get the Prismana Ekrim Egg",
+    group:"Going away with Season 1", tab:"Season Hub", type:"unique", startBy:5,
+    note:"Unavailable after Season 1. It returns in stages, with no date yet." },
+
+  { title:"Buy the Wisptis Scythe accessory",
+    group:"Going away with Season 1", tab:"Season Hub", type:"unique", startBy:4,
+    note:"Season 1 exclusive. Removed from the shop when the season ends, returning in stages later." },
+
+  { title:"Spend Windchaser Stamps on anything else you want from the shop",
+    group:"Going away with Season 1", tab:"Season Hub", type:"unique", startBy:2,
+    note:"The Stamp Shop closes with the season. Leftover Stamps aren't wasted: they become Credits at 1:2000." },
+
+  // --- Companion Handbook (§3) ---------------------------------------------------------
+  { title:"Finish this season's Handbook missions",
+    group:"Going away with Season 1", tab:"Companion Handbook", type:"unique", startBy:5,
+    note:"The Handbook closes with the season. Rewards you haven't reached by then are gone." },
+
+  { title:"Get Hypnyto and its Prismana Egg",
+    group:"Going away with Season 1", tab:"Companion Handbook", type:"unique", startBy:5,
+    note:"This season's Handbook Aniimo. Not obtainable in Season 2. Handbook exclusives return in stages after Season 3." },
+
+  // --- Season-exclusive Aniimo (§2) -------------------------------------------------------
+  { title:"Catch the season-exclusive Prismana Aniimo you're missing",
+    group:"Going away with Season 1", tab:"Season-Exclusive Aniimo", type:"unique", startBy:5,
+    note:"Not obtainable in Season 2. They return in stages after Season 3." },
+
+  // --- Legendary Aniimo: Irisalis (§2) -------------------------------------------------------
+  { title:"Walking with Irisalis — finish what you want from it",
+    group:"Going away with Season 1", tab:"Irisalis", type:"unique", startBy:3,
+    note:"Participation and crafting close with Season 1." },
+
+  { title:"Gift of Blessings — finish what you want from it",
+    group:"Going away with Season 1", tab:"Irisalis", type:"unique", startBy:3,
+    note:"Participation and crafting close with Season 1. Irisalis itself is not at risk — see the Staying card." },
+
+  // --- Homeland — Magical Wonder Night (§4) -----------------------------------------------------
+  { title:"Redeem the season furniture you want",
+    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:3,
+    note:"Night of Wonders Set and Batshadow Pumpkin. The exchange closes after the season." },
+
+  { title:"Submit your remaining season orders",
+    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:3,
+    note:"Unsubmitted season orders are removed after the wrap-up." },
+
+  { title:"Start your last season-exclusive crops and processing",
+    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:2,
+    note:"Anything growing or processing finishes its current cycle, then production stops." },
+
+  // ==========================================================================
+  //  2. STILL COLLECTABLE IN SEASON 2 — soft rows, no deadline
+  // ==========================================================================
+
+  // --- Mailed automatically (§1, §3, §4, §5, §6) -------------------------------
+  { title:"Collect what the game mails you after the update",
+    group:"Staying for Season 2", tab:"Mailed to you", soft:true,
+    note:"Nothing to do in Season 1. Tick these off as the mail arrives.",
+    items:[
+      "Season Achievement rewards for objectives you completed",
+      "Credits from leftover Windchaser Stamps (1:2000)",
+      "Companion Handbook progress rewards you qualified for",
+      "Egg Heist Season 1 rank rewards",
+      "Holo-Battle Interlink rewards",
+      "Nighttime Gathering Contribution and event rewards"
+    ] },
+
+  // --- Irisalis in Season 2 (§2) --------------------------------------------------
+  { title:"Obtain Irisalis with Irisalis Petals",
+    group:"Staying for Season 2", tab:"Irisalis — Vow of Reunion", soft:true,
+    note:"The new Vow of Reunion event starts in Season 2. Petals you already have carry over." },
+
+  { title:"Craft the Legendary Aniipod: Irisalis",
+    group:"Staying for Season 2", tab:"Irisalis — Vow of Reunion", soft:true,
+    note:"Still craftable during Vow of Reunion. An Aniipod: Irisalis or Aniipod: Departure with the Wind you already hold stays usable." },
+
+  { title:"Catch Irisalis from the Rift",
+    group:"Staying for Season 2", tab:"Irisalis — Vow of Reunion", soft:true,
+    note:"If you've unlocked the Rift but haven't caught it, you still can." },
+
+  { title:"Exchange Petals in the Vow of Reunion shop",
+    group:"Staying for Season 2", tab:"Irisalis — Vow of Reunion", soft:true,
+    note:"Glimmering Driftshadow, Floral Rainbow Feather and more for Petals. Breezy Mission Letters for Glimmer." },
+
+  // --- Egg Heist in Season 2 (§5) ----------------------------------------------------
+  { title:"Open your Collectible Blind Boxes and Selection Gift Boxes",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"They stay openable. They won't contain Collectibles added in Season 2." },
+
+  { title:"Hatch your Umbral Aniimo Eggs, Mysterious Prismana Eggs and Mystery Egg Boxes",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"They can yield Aniimo from Seasons 1 and 2, minus season exclusives." },
+
+  { title:"Spend Prismana Shell Shards on Mysterious Prismana Eggs",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"Shards carry over." },
+
+  { title:"Trade duplicate Collectibles for Collectible Blind Boxes",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"Arrives in a later Season 2 update. Each season's duplicates trade for that season's boxes, so don't sell them all." },
+
+  { title:"Keep filling the Season 1 Collectible Display Case",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"The case stays, and you can add or remove Collectibles any time. Missing pieces return through limited-time events, then permanently in Season 3." },
+
+  { title:"Use or sell your Collectibles, Ancient Relics and Eggshell Coin",
+    group:"Staying for Season 2", tab:"Operation: Egg Heist", soft:true,
+    note:"Equipment, chips, keys and tickets stay usable too. Talents reset, so Blue, Purple and Gold Essence and Honeyglow Starine are only good for selling." },
+
+  // --- World, story and Elite Training (§8) ---------------------------------------------
+  { title:"Catch the Prismana Aniimo that have already appeared",
+    group:"Staying for Season 2", tab:"World & Elite Training", soft:true,
+    note:"Uncaught ones stay, and each region's Prismatic Energy carries over." },
+
+  { title:"Continue Elite Training — Chapter of Breezy and Chapter of Whisperwake",
+    group:"Staying for Season 2", tab:"World & Elite Training", soft:true,
+    note:"Progress is saved permanently, along with your Journey Journal entries." },
+
+  // --- Companion Handbook and Homeland leftovers (§3, §4) -----------------------------------
+  { title:"Activate any unused Advanced or Collector's Edition Handbook items",
+    group:"Staying for Season 2", tab:"Handbook & Homeland", soft:true,
+    note:"They stay in your Inventory, don't expire, and work in the new version." },
+
+  { title:"Trade converted Wonder Sugar Crystals for Mutated Crops",
+    group:"Staying for Season 2", tab:"Handbook & Homeland", soft:true,
+    note:"Leftover Crystals become next season's exchange items. Magic Pumpkin Seeds, Memory Lanternfruit Seeds and Weird Jelly Beans become Home Coin. Crops you've harvested carry over." }
+
+];
+
+
+/* ============================================================ */
+
+const DAY = 86400000;
+const now = new Date();
+const bannerEnd = new Date(BANNER.end);
+const bannerStart = new Date(BANNER.start);
+
+const daysUntil = d => (new Date(d) - now) / DAY;
+const fmt = d => new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+
+const bannerDaysLeft = Math.max(0, daysUntil(bannerEnd));
+const totalDays = Math.max(1, (bannerEnd - bannerStart) / DAY);
+
+/* --- event day counter ---
+   Day 1 starts with the banner; every later day starts at the next 7 AM ET reset, not
+   24h after launch.
+   The ET offset is read off BANNER.end (-05:00 in winter, -04:00 in summer), so the
+   reset math follows whatever offset the dates above are written in. It still won't
+   track a DST change that falls inside one banner; that costs an hour for a day or two. */
+const ET_OFFSET = (() => {
+  const m = /([+-])(\d\d):?(\d\d)$/.exec(BANNER.end);
+  return m ? (m[1] === "-" ? -1 : 1) * (+m[2] * 3600000 + +m[3] * 60000) : -5 * 3600000;
+})();
+function eventDayStart(n){
+  if (n <= 1) return bannerStart;
+  const etMs = +bannerStart + ET_OFFSET;                 // banner start on an ET clock
+  let reset = Math.floor(etMs / DAY) * DAY + 7 * 3600000; // 7 AM ET that same ET day
+  if (reset <= etMs) reset += DAY;                        // already past it → next one
+  return new Date(reset + (n - 2) * DAY - ET_OFFSET);     // n=2 is the first reset
+}
+let eventDay = 1;
+while (eventDayStart(eventDay + 1) <= now) eventDay++;
+
+/* --- weekly reset ---
+   Monday 7 AM ET. Same hardcoded ET offset as above, so it needs the same DST edit. */
+function weekStartAt(at){
+  const etMs = +at + ET_OFFSET;                       // that instant on an ET clock
+  const dow  = new Date(etMs).getUTCDay();            // 0 Sun … 1 Mon, read in ET
+  const back = (dow + 6) % 7;                         // days since Monday
+  let ms = (Math.floor(etMs / DAY) - back) * DAY + 7 * 3600000;
+  if (ms > etMs) ms -= 7 * DAY;                       // before this week's reset
+  return ms - ET_OFFSET;                              // back to a real instant
+}
+const weekStart = weekStartAt(now);
+const weekEnd   = weekStart + 7 * DAY;
+const weekId    = new Date(weekStart + ET_OFFSET).toISOString().slice(0,10);
+const weekKey   = t => "weekly:" + t.title + "@" + weekId;
+const hoursToReset = (weekEnd - now) / 3600000;
+
+document.title = "Aniimo " + BANNER.name + " Checklist · FaetoPlay";
+document.getElementById("bannerName").textContent = BANNER.name;
+document.getElementById("bannerDates").textContent =
+  "Aniimo " + (BANNER.kind || "season checklist") + " · " + fmt(bannerStart) + " – " + fmt(bannerEnd) +
+  " · " + Math.round(totalDays) + " days total" +
+  (BANNER.resetNote ? " · " + BANNER.resetNote : "");
+if (BANNER.daysLabel) document.getElementById("daysLabel").textContent = BANNER.daysLabel;
+if (BANNER.endLabel)  document.getElementById("endLabel").textContent  = BANNER.endLabel;
+document.getElementById("daysLeft").firstChild.textContent = Math.floor(bannerDaysLeft);
+document.getElementById("endsOn").firstChild.textContent =
+  bannerEnd.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
+  bannerEnd.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+document.getElementById("track").style.width =
+  Math.min(100, Math.max(0, (1 - bannerDaysLeft/totalDays) * 100)) + "%";
+
+/* --- saved state --- */
+const KEY = "faetoplay.aniimo." + BANNER.id;
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} };
+
+// Last week's weekly ticks are dead weight — drop them rather than let them pile up.
+let pruned = false;
+Object.keys(done).forEach(k => {
+  if (k.indexOf("weekly:") === 0 && k.slice(k.lastIndexOf("@") + 1) !== weekId){
+    delete done[k]; pruned = true;
+  }
+});
+if (pruned) save();
+
+/* --- urgency ---
+   slack = days left on this task's deadline − the runway it needs.
+   It no longer drives page order on its own; it drives the per-card marker and
+   the tiebreak between cards that share a deadline. */
+const enriched = TASKS.map((t,i) => {
+  const left = t.deadline ? daysUntil(t.deadline) : bannerDaysLeft;
+  const startBy = t.startBy ?? 0;
+  // Soft tasks have no clock: an infinite deadline sorts their cards last, and
+  // they can't expire.
+  if (t.soft) return {...t, i, left, startBy:0, slack:Infinity, deadlineAt:Infinity, expired:false};
+  return {...t, i, left, startBy, slack: left - startBy,
+          deadlineAt: t.deadline ? new Date(t.deadline) : bannerEnd,
+          expired: left <= 0};
+});
+const countKey = t => "count:" + t.title;
+const NARROW = matchMedia("(max-width: 700px)");
+NARROW.addEventListener ? NARROW.addEventListener("change", () => renderAll()) : NARROW.addListener(() => renderAll());
+const UIKEY = KEY + ".ui";
+let ui = {};
+try { ui = JSON.parse(localStorage.getItem(UIKEY)) || {}; } catch(e){ ui = {}; }
+const saveUI = () => { try { localStorage.setItem(UIKEY, JSON.stringify(ui)); } catch(e){} };
+const itemKey  = (t, name) => "sub:" + t.title + "|" + name;
+
+const byId = id => TASKS.find(x => x.id === id);
+const label = t => t && (t.short || t.title);
+
+/* --- locking --- */
+const dayReached = t => !t.unlockDay || eventDay >= t.unlockDay;
+
+function isUnlocked(t){
+  if (!dayReached(t)) return false;
+  if (!t.gate) return true;
+  if (!t.requires) return false;
+  const pre = byId(t.requires);
+  return !!(pre && done[pre.title]);
+}
+
+/* Two kinds of blocker, worded differently on purpose: a day lock is a promise
+   about the calendar, a prerequisite is an instruction. A task can carry both;
+   the prerequisite is the one worth naming, since it's the one you can act on. */
+function gateOpen(t){ return !t.gate || isUnlocked({...t, unlockDay:null}); }
+
+/* Collapses a run of locked tasks into as few lines as possible: one per
+   prerequisite, plus one for everything waiting only on the calendar. */
+function lockSummary(hidden){
+  const out = [], byGate = {}, dayOnly = [];
+  hidden.forEach(t => {
+    if (!gateOpen(t)){
+      const k = "after " + (label(byId(t.requires)) || t.gate);
+      (byGate[k] = byGate[k] || []).push(t);
+    } else dayOnly.push(t);
+  });
+  Object.keys(byGate).forEach(k => out.push({ label:k, tasks:byGate[k] }));
+  if (dayOnly.length){
+    const days = [...new Set(dayOnly.map(t => fmt(eventDayStart(t.unlockDay))))];
+    out.push({
+      label: "open" + (dayOnly.length === 1 ? "s " : " ") +
+             (days.length <= 2 ? days.join(" and ") : days[0] + " – " + days[days.length-1]),
+      tasks: dayOnly
+    });
+  }
+  return out;
+}
+
+function lockDetail(t){
+  const parts = [];
+  if (!dayReached(t))
+    parts.push("event Day " + t.unlockDay + ", opening " + fmt(eventDayStart(t.unlockDay)));
+  if (t.gate) parts.push(t.gate);
+  return parts.join(" · ");
+}
+
+let rendered = [];
+
+/* ============ rows ============ */
+
+function row(t, opts){
+  opts = opts || {};
+  const open = isUnlocked(t);
+  const li = document.createElement("li");
+  li.className = "task" + (done[t.title] ? " done" : "") +
+                 ((t.gate || t.unlockDay) && !open ? " locked" : "");
+  li._task = t;
+
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.checked = !!done[t.title];
+  box.setAttribute("aria-label", t.title);
+  // Never disable a box that's already ticked — that would strand the checkmark.
+  box.disabled = (opts.frozen || !open) && !box.checked;
+  if (!open) box.title = "Locked until: " + lockDetail(t);
+  box.onchange = () => {
+    done[t.title] = box.checked;
+    // A row with a sub-list is "all of these": its box drives every item.
+    (t.items || []).forEach(n => { done[itemKey(t, n)] = box.checked; });
+    save(); renderAll();
+  };
+
+  const body = document.createElement("div");
+  body.className = "body";
+
+  const title = document.createElement("div");
+  title.className = "title";
+  title.textContent = t.title;
+  body.appendChild(title);
+
+  if (t.note){
+    const n = document.createElement("div");
+    n.className = "note"; n.textContent = t.note;
+    body.appendChild(n);
+  }
+  if (opts.opens){
+    const o = document.createElement("div");
+    o.className = "opens" + (done[t.title] ? " was" : "");
+    o.textContent = opts.opens;
+    body.appendChild(o);
+  }
+  if ((t.gate || t.unlockDay) && !open){
+    const g = document.createElement("div");
+    g.className = "note"; g.textContent = "Needs first: " + lockDetail(t);
+    body.appendChild(g);
+  }
+  if (t.target){
+    // Counter: a number box, "/ target", and a bar. Typing saves on the spot.
+    const wrap = document.createElement("div");
+    wrap.className = "count";
+    const num = document.createElement("input");
+    num.type = "number"; num.min = 0; num.max = t.target; num.step = 1;
+    num.inputMode = "numeric";
+    num.value = Math.max(0, +done[countKey(t)] || 0);
+    num.setAttribute("aria-label", t.title + " collected, out of " + t.target);
+    const of = document.createElement("span");
+    of.className = "of"; of.textContent = "/ " + t.target;
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("i");
+    bar.appendChild(fill);
+    const paint = () => {
+      const v = Math.max(0, Math.min(t.target, Math.floor(+num.value) || 0));
+      fill.style.width = (v / t.target * 100) + "%";
+    };
+    paint();
+    num.oninput = () => { paint(); };
+    num.onchange = () => {
+      const v = Math.max(0, Math.min(t.target, Math.floor(+num.value) || 0));
+      num.value = v; done[countKey(t)] = v; save(); paint();
+    };
+    wrap.append(num, of, bar);
+    body.appendChild(wrap);
+  }
+
+  if (t.items && t.items.length){
+    // Item list: "k / N" + bar, a Show/Hide button, and the names behind it.
+    // Ticking a name only saves that name; the row's own box is untouched.
+    const wrap = document.createElement("div");
+    wrap.className = "items";
+    const head = document.createElement("div");
+    head.className = "itemhead";
+    const of = document.createElement("span");
+    of.className = "of";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("i");
+    bar.appendChild(fill);
+    const list = document.createElement("ul");
+    // The first list in a pane starts open; after that, whatever you last chose.
+    const openPref = (ui.open || {})[t.title];
+    list.hidden = openPref === undefined ? !opts.firstItems : !openPref;
+    const paint = () => {
+      const k = t.items.filter(n => done[itemKey(t, n)]).length;
+      of.textContent = k + " / " + t.items.length;
+      fill.style.width = (k / t.items.length * 100) + "%";
+    };
+    t.items.forEach(n => {
+      const li = document.createElement("li");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = !!done[itemKey(t, n)];
+      box.setAttribute("aria-label", n);
+      li.className = box.checked ? "on" : "";
+      box.onchange = () => {
+        done[itemKey(t, n)] = box.checked;
+        done[t.title] = t.items.every(i => done[itemKey(t, i)]);
+        save(); renderAll();
+      };
+      const txt = document.createElement("span");
+      txt.textContent = n;
+      li.append(box, txt);
+      list.appendChild(li);
+    });
+    paint();
+    const dis = discloser(list, t.items.length);
+    const flip = dis.onclick;
+    dis.onclick = () => { flip(); (ui.open = ui.open || {})[t.title] = !list.hidden; saveUI(); };
+    head.append(of, bar, dis);
+    wrap.append(head, list);
+    body.appendChild(wrap);
+  }
+
+  if (!opts.hideMeta){
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    if (t.soft){
+      if (!(t.link && t.link.href)) { li.append(box, body); return li; }
+    } else {
+      const startTxt = t.startBy >= 999 ? "start day 1" : "start by " + t.startBy + "d remaining";
+      meta.innerHTML =
+        '<span' + (t.slack <= 0 ? ' class="hot"' : '') + '>' + startTxt + '</span>' +
+        ' · <span>' + Math.floor(Math.max(0,t.left)) + 'd left</span>' +
+        (t.deadline ? ' <span>(ends ' + fmt(t.deadline) + ')</span>' : '');
+    }
+    if (t.link && t.link.href){
+      const a = document.createElement("a");
+      a.className = "maplink"; a.href = t.link.href;
+      a.textContent = (t.link.label || "Link") + " ↗";
+      if (/^https?:/.test(t.link.href)){ a.target = "_blank"; a.rel = "noopener"; }
+      meta.append("  ", a);
+    }
+    body.appendChild(meta);
+  }
+
+  li.append(box, body);
+  return li;
+}
+
+/* ============ left column: the story spine ============ */
+
+const storyTasks = enriched.filter(t => t.group === STORY_GROUP);
+// How many non-story tasks each chapter releases. This is the reason to do it.
+const opensCount = {};
+storyTasks.forEach(s => {
+  opensCount[s.id] = TASKS.filter(x => x.group !== STORY_GROUP && x.requires === s.id).length;
+});
+
+function opensText(t){
+  const n = opensCount[t.id] || 0;
+  const finished = !!done[t.title];
+  const nextUp = !finished && storyTasks.every(s => s.i >= t.i || done[s.title]);
+  const bits = [];
+  if (nextUp) bits.push("next up");
+  if (n) bits.push((finished ? "opened " : "opens ") + n + (n === 1 ? " task" : " tasks"));
+  return bits.join(" · ");
+}
+
+function renderStory(){
+  const col = document.getElementById("storyCol");
+  col.textContent = "";
+  document.querySelector(".cols").classList.toggle("nostory", !storyTasks.length);
+  col.hidden = !storyTasks.length;
+  if (!storyTasks.length) return;
+
+  const n = storyTasks.filter(t => done[t.title]).length;
+  const h = document.createElement("h2");
+  h.innerHTML = STORY_GROUP + ' <span class="count">' + n + " / " + storyTasks.length + '</span>';
+  col.appendChild(h);
+
+  const lede = document.createElement("p");
+  lede.className = "spinefoot";
+  lede.textContent = STORY_LEDE;
+  col.appendChild(lede);
+
+  const next = storyTasks.find(t => !done[t.title]);
+  const note = document.createElement("p");
+  note.className = "colnote";
+  note.textContent = !next ? "All chapters done."
+    : opensCount[next.id] ? label(next) + " next — opens " + opensCount[next.id] + " tasks"
+    : label(next) + " next";
+  col.appendChild(note);
+
+  const ul = document.createElement("ul");
+  ul.className = "spine";
+  storyTasks.forEach(t => ul.appendChild(row(t, {opens:opensText(t), hideMeta:true})));
+  col.appendChild(ul);
+}
+
+/* ============ right column: one card per event ============ */
+
+const otherTasks = enriched.filter(t => t.group !== STORY_GROUP);
+const groupOrder = [];
+const groupMap = {};
+otherTasks.forEach(t => {
+  if (!groupMap[t.group]){ groupMap[t.group] = []; groupOrder.push(t.group); }
+  groupMap[t.group].push(t);
+});
+
+/* Cards sort by whichever deadline lands first. Most groups inherit the banner end,
+   so they tie — the tiebreak is the most urgent task inside, which is what pushes a
+   long grind like the Starlit Shop above a one-sitting task that shares its date. */
+function buildGroups(){
+  return groupOrder.map(name => {
+    const all = groupMap[name];
+    const live = all.filter(t => !t.expired);
+    const basis = live.length ? live : all;
+    return {
+      name, all, live,
+      soft: all.every(t => t.soft),
+      visible: live.filter(t => isUnlocked(t) || done[t.title]),
+      hidden:  live.filter(t => !isUnlocked(t) && !done[t.title]),
+      deadlineAt: Math.min(...basis.map(t => +t.deadlineAt)),
+      slack: Math.min(...basis.map(t => t.slack)),
+      order: groupOrder.indexOf(name)
+    };
+  }).filter(g => g.live.length)
+    // Infinity − Infinity is NaN, which would scramble the sort, so compare in steps.
+    // Soft cards share an infinite deadline and fall back to the order they're written in.
+    .sort((a,b) => cmp(a.deadlineAt, b.deadlineAt) || cmp(a.slack, b.slack) || a.order - b.order);
+}
+function cmp(a, b){ return a === b ? 0 : a < b ? -1 : 1; }
+
+/* Check-all. A row counts as "checkable" if its box is open or already ticked;
+   locked rows are skipped on the way up and left alone on the way down. Items
+   follow their row. Returns true when nothing checkable is still unticked. */
+function allDone(tasks){
+  return tasks.every(t =>
+    (!isUnlocked(t) && !done[t.title] ? true : !!done[t.title]) &&
+    (t.items || []).every(n => done[itemKey(t, n)]));
+}
+function setAll(tasks, on){
+  tasks.forEach(t => {
+    if (on && !isUnlocked(t) && !done[t.title]) return;
+    done[t.title] = on;
+    (t.items || []).forEach(n => { done[itemKey(t, n)] = on; });
+  });
+  save(); renderAll();
+}
+function checkAllButton(tasks, label){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "disclose checkall";
+  const full = allDone(tasks);
+  b.textContent = (full ? "Uncheck all" : "Check all") + (label ? " · " + label : "");
+  b.onclick = () => setAll(tasks, !full);
+  return b;
+}
+
+/* ============ weekly ============
+   Pinned above the event cards. It isn't sorted with them: its deadline is the same
+   every week, and it's the thing most likely to be why you opened the page today. */
+
+function weeklyDone(t){ return !!done[weekKey(t)]; }
+
+function renderWeekly(col){
+  if (!WEEKLY.length) return;
+  const sec = document.createElement("section");
+  sec.className = "tile weekly";
+
+  const head = document.createElement("header");
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = "This week";
+  const when = document.createElement("span");
+  when.className = "when" + (hoursToReset <= 24 ? " hot" : "");
+  // Days-and-hours rather than a rounded day count: over a 7-day horizon the
+  // rounding is the difference between "6d left" and "nearly a full week left".
+  when.textContent = "resets Mon 7 AM · " + (hoursToReset < 24
+    ? Math.max(0, Math.round(hoursToReset)) + "h left"
+    : Math.floor(hoursToReset / 24) + "d " + Math.floor(hoursToReset % 24) + "h left");
+  const nDone = WEEKLY.filter(weeklyDone).length;
+  const tally = document.createElement("span");
+  tally.className = "of";
+  tally.textContent = nDone + " / " + WEEKLY.length;
+  const ul = document.createElement("ul");
+  const wAll = WEEKLY.every(weeklyDone);
+  const wBtn = document.createElement("button");
+  wBtn.type = "button"; wBtn.className = "disclose checkall";
+  wBtn.textContent = wAll ? "Uncheck all" : "Check all";
+  wBtn.onclick = () => { WEEKLY.forEach(t => { done[weekKey(t)] = !wAll; }); save(); renderAll(); };
+  const right = document.createElement("span");
+  right.className = "cardright";
+  right.append(tally, when, wBtn);
+  head.append(name, right);
+  sec.appendChild(head);
+
+  WEEKLY.forEach(t => {
+    const li = document.createElement("li");
+    li.className = "task" + (weeklyDone(t) ? " done" : "");
+
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = weeklyDone(t);
+    box.setAttribute("aria-label", t.title + " (this week)");
+    box.onchange = () => { done[weekKey(t)] = box.checked; save(); renderAll(); };
+
+    const body = document.createElement("div");
+    body.className = "body";
+    const title = document.createElement("div");
+    title.className = "title";
+    title.textContent = t.title;
+    if (t.optional){
+      const tag = document.createElement("span");
+      tag.className = "optional";
+      tag.textContent = "optional";
+      title.appendChild(tag);
+    }
+    body.appendChild(title);
+    if (t.note){
+      const n = document.createElement("div");
+      n.className = "note"; n.textContent = t.note;
+      body.appendChild(n);
+    }
+
+    li.append(box, body);
+    ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  col.appendChild(sec);
+}
+
+function renderGroups(){
+  const col = document.getElementById("groupCol");
+  col.textContent = "";
+  const groups = buildGroups();
+  // A group with nothing actionable doesn't earn a card; it drops to a single line
+  // at the bottom so the top of the column stays things you can actually do.
+  const active  = groups.filter(g => g.visible.length);
+  const pending = groups.filter(g => !g.visible.length);
+  const live = otherTasks.filter(t => !t.expired && !t.soft);
+  const softLive = otherTasks.filter(t => t.soft);
+
+  const h = document.createElement("h2");
+  h.innerHTML = (BANNER.loseLabel || "Everything else") + ' <span class="count">' +
+    live.filter(t => done[t.title]).length + " / " + live.length + '</span>';
+  // Page-wide Show all / Hide all: flips every card, the weekly one included.
+  const names = groups.map(g => g.name);
+  const anyOpen = names.some(n => !((ui.closed || {})[n]));
+  const all = document.createElement("button");
+  all.type = "button"; all.className = "disclose pageall";
+  all.textContent = anyOpen ? "Hide all" : "Show all";
+  all.onclick = () => {
+    ui.closed = {}; names.forEach(n => { ui.closed[n] = anyOpen; });
+    saveUI(); renderAll();
+  };
+  h.appendChild(all);
+  col.appendChild(h);
+
+  const note = document.createElement("p");
+  note.className = "colnote";
+  note.textContent = (BANNER.loseNote || "Grouped by where you find it in game · soonest deadline first") +
+    "";
+  col.appendChild(note);
+
+  const pinned = PINNED_GROUPS.map(n => active.find(g => g.name === n)).filter(Boolean);
+  const rest   = active.filter(g => !PINNED_GROUPS.includes(g.name));
+  pinned.forEach(g => col.appendChild(card(g)));
+  rest.filter(g => !g.soft).forEach(g => col.appendChild(card(g)));
+  const softCards = rest.filter(g => g.soft);
+  if (softCards.length && BANNER.keepLabel){
+    const h2 = document.createElement("h2");
+    h2.className = "sec2";
+    h2.innerHTML = (BANNER.keepLabel || "Permanent goals") + ' <span class="count">' +
+      softLive.filter(t => done[t.title]).length + " / " + softLive.length + '</span>';
+    col.appendChild(h2);
+    if (BANNER.keepNote){
+      const n2 = document.createElement("p");
+      n2.className = "colnote"; n2.textContent = BANNER.keepNote;
+      col.appendChild(n2);
+    }
+  }
+  softCards.forEach(g => col.appendChild(card(g)));
+  pending.forEach(g => col.appendChild(pendingLine(g)));
+}
+
+function card(g){
+  const sec = document.createElement("section");
+  sec.className = "card" + (g.soft ? " soft" : "");
+
+  const head = document.createElement("header");
+  const name = document.createElement("span");
+  name.className = "name"; name.textContent = g.name;
+  const when = document.createElement("span");
+  when.className = "when" + (!g.soft && g.slack <= 3 ? " hot" : "");
+  // Header marker: the earliest deadline among what's still unticked ("first task
+  // ends …" when the card holds more than one task), or the start-by runway when
+  // everything simply ends with the update. "start now" is prefixed when overdue.
+  if (g.soft) when.textContent = BANNER.softLabel || "permanent";
+  else {
+    const open = g.live.filter(t => !done[t.title]);
+    const pool = open.length ? open : g.live;
+    const nextT = pool.reduce((a,t) => +t.deadlineAt < +a.deadlineAt ? t : a, pool[0]);
+    const parts = [];
+    if (pool.some(t => t.slack <= 0)) parts.push("start now");
+    if (+nextT.deadlineAt !== +bannerEnd)
+      parts.push((g.live.length > 1 ? "first task ends " : "ends ") + fmt(nextT.deadlineAt));
+    else if (!parts.length)
+      parts.push("start by " + Math.max(0, Math.min(...pool.map(t => t.startBy))) + "d left");
+    when.textContent = parts.join(" · ");
+  }
+  // Collapsible. Open by default; the header keeps a done count so a closed card
+  // still tells you where it stands.
+  const open = !((ui.closed || {})[g.name]);
+  const tally = document.createElement("span");
+  tally.className = "of";
+  tally.textContent = g.live.filter(t => done[t.title]).length + " / " + g.live.length;
+  const bodyEl = document.createElement("div");
+  bodyEl.className = "cardbody";
+  bodyEl.hidden = !open;
+  const btn = discloser(bodyEl);
+  btn.onclick = () => { (ui.closed = ui.closed || {})[g.name] = !bodyEl.hidden; saveUI(); renderAll(); };
+  const right = document.createElement("span");
+  right.className = "cardright";
+  right.append(tally, when, checkAllButton(g.live), btn);
+  head.append(name, right);
+  sec.append(head, bodyEl);
+  sec.classList.toggle("closed", !open);
+
+  // Tabs: distinct labels in written order. Rows with no tab sit under the first.
+  // Wide screens: a vertical rail beside one pane. Narrow: an accordion of the
+  // same sections, remembering which are open.
+  const tabs = [...new Set(g.live.filter(t => t.tab).map(t => t.tab))];
+  let visible = g.visible, hidden = g.hidden;
+  if (tabs.length){
+    const want = (ui.tabs || {})[g.name];
+    const active = tabs.includes(want) ? want : tabs[0];
+    // Tab count: items done / items when the tab has sub-lists, else rows done / rows.
+    const tabLabel = name => {
+      const rows = g.live.filter(t => (t.tab || tabs[0]) === name);
+      if (!rows.length) return null;
+      const n = rows.reduce((a,t) => a + (t.items ? t.items.length : 0), 0);
+      const k = n ? rows.reduce((a,t) => a + (t.items || []).filter(i => done[itemKey(t, i)]).length, 0)
+                  : rows.filter(t => done[t.title]).length;
+      const sm = document.createElement("small"); sm.textContent = k + "/" + (n || rows.length); return sm;
+    };
+    const paneFor = name => {
+      const rowsV = g.visible.filter(t => (t.tab || tabs[0]) === name);
+      const rowsH = g.hidden.filter(t => (t.tab || tabs[0]) === name);
+      const rowsL = g.live.filter(t => (t.tab || tabs[0]) === name);
+      const frag = document.createDocumentFragment();
+      const bar = document.createElement("div");
+      bar.className = "tabbar";
+      bar.appendChild(checkAllButton(rowsL, name));
+      frag.appendChild(bar);
+      const ul = document.createElement("ul");
+      const firstItems = rowsV.find(t => t.items && t.items.length);
+      rowsV.forEach(t => ul.appendChild(row(t, { firstItems: t === firstItems })));
+      frag.appendChild(ul);
+      if (rowsH.length) frag.appendChild(lockedLines(rowsH));
+      return frag;
+    };
+
+    if (NARROW.matches){
+      const acc = document.createElement("div");
+      acc.className = "acc";
+      const openSet = (ui.acc || {})[g.name] || { [active]: true };
+      tabs.forEach(name => {
+        const sec = document.createElement("section");
+        if (openSet[name]) sec.setAttribute("open", "");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", String(!!openSet[name]));
+        btn.append(document.createTextNode(name));
+        const lbl = tabLabel(name); if (lbl) btn.appendChild(lbl);
+        btn.onclick = () => {
+          const set = Object.assign({}, openSet); set[name] = !set[name];
+          (ui.acc = ui.acc || {})[g.name] = set; saveUI(); renderAll();
+        };
+        sec.appendChild(btn);
+        if (openSet[name]){
+          const body = document.createElement("div");
+          body.className = "accbody";
+          body.appendChild(paneFor(name));
+          sec.appendChild(body);
+        }
+        acc.appendChild(sec);
+      });
+      bodyEl.appendChild(acc);
+      return sec;
+    }
+
+    const tabbed = document.createElement("div");
+    tabbed.className = "tabbed";
+    const rail = document.createElement("div");
+    rail.className = "rail";
+    rail.setAttribute("role", "tablist");
+    rail.setAttribute("aria-orientation", "vertical");
+    tabs.forEach(name => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(name === active));
+      b.append(document.createTextNode(name));
+      const lbl = tabLabel(name); if (lbl) b.appendChild(lbl);
+      b.onclick = () => { (ui.tabs = ui.tabs || {})[g.name] = name; saveUI(); renderAll(); };
+      rail.appendChild(b);
+    });
+    const pane = document.createElement("div");
+    pane.className = "tabpane";
+    pane.setAttribute("role", "tabpanel");
+    pane.appendChild(paneFor(active));
+    tabbed.append(rail, pane);
+    bodyEl.appendChild(tabbed);
+    return sec;
+  }
+
+  const ul = document.createElement("ul");
+  const firstItems = visible.find(t => t.items && t.items.length);
+  visible.forEach(t => ul.appendChild(row(t, { firstItems: t === firstItems })));
+  bodyEl.appendChild(ul);
+
+  if (hidden.length) bodyEl.appendChild(lockedLines(hidden));
+  return sec;
+}
+
+/* One line standing in for a run of locked rows, grouped by what they wait on. */
+function discloser(hold, n){
+  const btn = document.createElement("button");
+  btn.className = "disclose";
+  btn.type = "button";
+  const label = () => (hold.hidden ? "Show" : "Hide") + (n ? " " + n : "");
+  btn.textContent = label();
+  btn.setAttribute("aria-expanded", "false");
+  btn.onclick = () => {
+    hold.hidden = !hold.hidden;
+    btn.textContent = label();
+    btn.setAttribute("aria-expanded", String(!hold.hidden));
+  };
+  return btn;
+}
+
+function lockedLines(hidden){
+  const wrap = document.createElement("div");
+  lockSummary(hidden).forEach(part => {
+    const line = document.createElement("div");
+    line.className = "locked-line";
+    const txt = document.createElement("span");
+    txt.innerHTML = part.tasks.length + (part.tasks.length === 1 ? " task " : " tasks ") +
+      '<span class="why">' + part.label + '</span>';
+    const hold = document.createElement("ul");
+    hold.hidden = true;
+    part.tasks.forEach(t => hold.appendChild(row(t)));
+    line.append(txt, discloser(hold));
+    wrap.append(line, hold);
+  });
+  return wrap;
+}
+
+function pendingLine(g){
+  const d = document.createElement("div");
+  d.className = "pending";
+  const name = document.createElement("span");
+  name.className = "name"; name.textContent = g.name;
+  const parts = lockSummary(g.hidden);
+  const rest = document.createElement("span");
+  rest.innerHTML = parts.map(p =>
+    p.tasks.length + " " + '<span class="why">' + p.label + '</span>').join(", ");
+  const hold = document.createElement("ul");
+  hold.hidden = true;
+  hold.style.width = "100%";
+  g.hidden.forEach(t => hold.appendChild(row(t)));
+  d.append(name, rest, discloser(hold), hold);
+  return d;
+}
+
+/* ============ expired ============
+   Individual tasks, not whole groups — a group can outlive some of its rows. */
+
+function renderExpired(){
+  const el = document.getElementById("expired");
+  el.textContent = "";
+  const gone = enriched.filter(t => t.expired);
+  if (!gone.length) return;
+
+  const sec = document.createElement("section");
+  sec.className = "expired";
+  const ul = document.createElement("ul");
+  ul.hidden = true;
+  gone.forEach(t => ul.appendChild(row(t, {frozen:true, hideMeta:true})));
+  const btn = document.createElement("button");
+  btn.type = "button";
+  const set = () => {
+    btn.textContent = (ul.hidden ? "▸  " : "▾  ") + "Expired · " + gone.length +
+      (gone.length === 1 ? " task" : " tasks");
+    btn.setAttribute("aria-expanded", String(!ul.hidden));
+  };
+  btn.onclick = () => { ul.hidden = !ul.hidden; set(); };
+  set();
+  sec.append(btn, ul);
+  el.appendChild(sec);
+}
+
+/* ============ render ============
+   Ticking a box can change the shape of the page — unlocking a chapter moves seven
+   tasks out of a collapsed line and into real rows — so everything redraws at once
+   rather than patching individual rows. 24 rows; the cost is nothing. */
+
+function renderAll(){
+  document.getElementById("doneCount").firstChild.textContent =
+    TASKS.filter(t => !t.soft && done[t.title]).length + " / " + TASKS.filter(t => !t.soft).length;
+  renderDash();
+  renderStory();
+  renderGroups();
+  renderExpired();
+}
+
+/* ============ dashboard ============
+   Tiles under the status card: the weekly caps, the pinned reminders, and the
+   next few deadlines across every card. */
+function renderDash(){
+  const el = document.getElementById("dash");
+  el.textContent = "";
+  renderWeekly(el);
+
+  if (REMINDERS.length){
+    const t = document.createElement("section");
+    t.className = "tile";
+    const h = document.createElement("header");
+    const nm = document.createElement("span");
+    nm.className = "name"; nm.textContent = BANNER.remindersLabel || "Reminders";
+    h.appendChild(nm);
+    t.appendChild(h);
+    REMINDERS.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "rem";
+      d.append(r.title);
+      const c = document.createElement(r.href ? "a" : "span");
+      c.className = "due"; c.textContent = r.cadence;
+      if (r.href){ c.href = r.href; c.target = "_blank"; c.rel = "noopener"; }
+      d.appendChild(c);
+      t.appendChild(d);
+    });
+    el.appendChild(t);
+  }
+
+  // Coming up: the next unticked dated tasks, soonest first.
+  const up = enriched
+    .filter(t => !t.soft && !t.expired && !done[t.title] && t.deadline)
+    .sort((a,b) => +a.deadlineAt - +b.deadlineAt)
+    .slice(0, 5);
+  const t = document.createElement("section");
+  t.className = "tile";
+  const h = document.createElement("header");
+  const nm = document.createElement("span");
+  nm.className = "name"; nm.textContent = "Coming up";
+  const w = document.createElement("span");
+  w.className = "when"; w.textContent = BANNER.comingUpNote || "";
+  h.append(nm, w);
+  t.appendChild(h);
+  if (!up.length){
+    const n = document.createElement("p");
+    n.className = "none"; n.textContent = "Nothing with its own deadline is left.";
+    t.appendChild(n);
+  }
+  up.forEach(x => {
+    const r = document.createElement("div");
+    r.className = "up";
+    const l = document.createElement("span");
+    l.textContent = x.title;
+    const wh = document.createElement("span");
+    wh.className = "where"; wh.textContent = " · " + (x.tab || x.group);
+    l.appendChild(wh);
+    const d = document.createElement("span");
+    d.className = "d" + (x.left <= 3 ? " hot" : "");
+    d.textContent = Math.floor(Math.max(0, x.left)) + "d · " + fmt(x.deadlineAt);
+    r.append(l, d);
+    t.appendChild(r);
+  });
+  el.appendChild(t);
+}
+
+renderAll();
+
+document.getElementById("uncheck").onclick = () => {
+  if (!confirm("Clear every checkmark and counter on this page?")) return;
+  done = {}; save(); location.reload();
+};
+</script>
+</body>
+</html>

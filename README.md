@@ -22,6 +22,8 @@ Checkmarks are also tied to the banner they belong to. When a new banner starts,
 
 ## Changelog
 
+- **2026-12 — Aniimo Season 1 wrap-up.** New page, `aniimo-preseason-checklist.html`, on the same engine as the Nikki checklist. Two cards with a dropdown section per game area: **Going away with Season 1** (dated, counted in the tally) and **Staying for Season 2** (`soft` rows, no deadline). Every row comes from the Dec 2 "Season 1 Wrap-Up" notice on the Aniimo official site; the "start by" runways are estimates. Season 1 ends Dec 9 at 6:00 PM ET on all three servers, and Operation: Egg Heist closes 30 minutes earlier. Background is `aniimo-s1-bg.jpg`. Not affiliated with Pawprint Interactive Entertainment.
+
 - **2026-11 — Before 3.0.** The checklist is running as a pre-update list rather than a banner list until Version 3.0 lands on November 26. Expiring 2.11 content (Snowgrove, the Little Prince planets, rotating shops, events) sits in dated cards; permanent cleanup sits in dashed "permanent" cards: all 187 permanent random quests under seven tabs (Wishfield, Stoneville, Wishing Woods, Elderwood Forest / Spira, Boneyard, Heaven's Reach, Misc Maps) with a collapsible list per area, every outfit the Dew exchanges and the Heart of Infinity shards pay out, and the remaining craftable sketch outfits — names from the Infinity Nikki Wiki — plus links to the official Pear-Pal interactive map. Five new task fields — `soft`, `target`, `link`, `items`, `tab` — and the page's wording (`kind`, `daysLabel`, `endLabel`) are set in the config block; leave them out and it goes back to banner language.
 
 ## AI usage and reuse disclosure
