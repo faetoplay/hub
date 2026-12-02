@@ -342,7 +342,7 @@ const BANNER = {
   name:  "Before 3.0",
   start: "2026-10-29T22:00-05:00",     // 2.11 went live Oct 29, 20:00 UTC-7 (-05:00 = EST, in force since Nov 1)
   end:   "2026-11-26T12:30-05:00",     // 3.0 maintenance: Nov 26, 10:30 UTC-7, per the 2.11 notice (moved earlier from 12:50)
-  resetNote: "Daily reset 7:00 AM ET", // set to "" to hide
+  resetNote: "Daily reset",            // the local clock time is added for you; "" hides it
   // Optional wording. Leave these out and the page goes back to banner language.
   kind:      "before-3.0 checklist",   // sits in the subtitle: "Infinity Nikki <kind> · dates"
   daysLabel: "Days until 3.0",
@@ -401,6 +401,12 @@ const STORY_LEDE  = "Do these in order. 3.0's story will pick up where this ends
               small checkbox per name, saved alongside the checkmarks, and a bar that
               fills as they're ticked. The row's own checkbox stays manual.
 */
+/* Every time on the page is shown in the visitor's own time zone. Write instants
+   with an offset and wrap them in localWhen() — "12:29 PM EST on Nov 26" — rather
+   than typing a clock time into a title or note. */
+const localWhen = d => new Date(d).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"}) +
+  " on " + new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+
 /* Pinned reminders. These are NOT tasks — no checkbox, no saved state, and they
    don't count toward the tally. They render above everything and stay put.
      title    (required) what to remember
@@ -408,7 +414,7 @@ const STORY_LEDE  = "Do these in order. 3.0's story will pick up where this ends
      href     optional link; the cadence text becomes the link  */
 const REMINDERS = [
   { title:"Before maintenance: claim any Deep Echoes rewards and spend leftover event currencies — Wish Snowflakes especially. Cherished Rose converts to Resonite Crystals 1:1 on its own.",
-    cadence:"by 12:29 PM ET on Nov 26" },
+    cadence:"by " + localWhen("2026-11-26T12:29-05:00") },
   { title:"Spend your Dark Realm currency — it stops being useful in 3.0.",   // Kahako, Nov 5
     cadence:"before Nov 26" },
   { title:"Missing chests, Dews or Whimstars? The official interactive map shows what's left in each area.",
@@ -496,7 +502,7 @@ const TASKS = [
 
   { title:"Pinnacle Contest — Phase II",
     group:"Check-in", tab:"Mira Crown", type:"mid", startBy:3, unlockDay:19, deadline:"2026-12-01T05:59-05:00",
-    note:"Runs past the update. Ends Dec 1, 5:59 AM ET." },
+    note:"Runs past the update. Ends " + localWhen("2026-12-01T05:59-05:00") + "." },
 
   // --- Dreamland Showcase — ends Nov 23, 04:00 server → 6:00 AM ET [2.11] ----
   { title:"Spend your Memory Stones",
@@ -1103,6 +1109,8 @@ const bannerStart = new Date(BANNER.start);
 
 const daysUntil = d => (new Date(d) - now) / DAY;
 const fmt = d => new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+// Clock time in the visitor's zone, with the zone named: "7:00 AM EST".
+const localClock = d => new Date(d).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
 
 const bannerDaysLeft = Math.max(0, daysUntil(bannerEnd));
 const totalDays = Math.max(1, (bannerEnd - bannerStart) / DAY);
@@ -1148,13 +1156,13 @@ document.getElementById("bannerName").textContent = BANNER.name;
 document.getElementById("bannerDates").textContent =
   "Infinity Nikki " + (BANNER.kind || "banner checklist") + " · " + fmt(bannerStart) + " – " + fmt(bannerEnd) +
   " · " + Math.round(totalDays) + " days total" +
-  (BANNER.resetNote ? " · " + BANNER.resetNote : "");
+  (BANNER.resetNote ? " · " + BANNER.resetNote + " " + localClock(weekEnd) : "");   // weekEnd is a current 7 AM ET reset
 if (BANNER.daysLabel) document.getElementById("daysLabel").textContent = BANNER.daysLabel;
 if (BANNER.endLabel)  document.getElementById("endLabel").textContent  = BANNER.endLabel;
 document.getElementById("daysLeft").firstChild.textContent = Math.floor(bannerDaysLeft);
 document.getElementById("endsOn").firstChild.textContent =
   bannerEnd.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
-  bannerEnd.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  localClock(bannerEnd);
 document.getElementById("track").style.width =
   Math.min(100, Math.max(0, (1 - bannerDaysLeft/totalDays) * 100)) + "%";
 
@@ -1382,7 +1390,7 @@ function row(t, opts){
       meta.innerHTML =
         '<span' + (t.slack <= 0 ? ' class="hot"' : '') + '>' + startTxt + '</span>' +
         ' · <span>' + Math.floor(Math.max(0,t.left)) + 'd left</span>' +
-        (t.deadline ? ' <span>(ends ' + fmt(t.deadline) + ')</span>' : '');
+        (t.deadline ? ' <span>(ends ' + fmt(t.deadline) + ', ' + localClock(t.deadline) + ')</span>' : '');
     }
     if (t.link && t.link.href){
       const a = document.createElement("a");
@@ -1527,7 +1535,8 @@ function renderWeekly(col){
   when.className = "when" + (hoursToReset <= 24 ? " hot" : "");
   // Days-and-hours rather than a rounded day count: over a 7-day horizon the
   // rounding is the difference between "6d left" and "nearly a full week left".
-  when.textContent = "resets Mon 7 AM · " + (hoursToReset < 24
+  when.textContent = "resets " + new Date(weekEnd).toLocaleDateString(undefined,{weekday:"short"}) + " " +
+    localClock(weekEnd) + " · " + (hoursToReset < 24
     ? Math.max(0, Math.round(hoursToReset)) + "h left"
     : Math.floor(hoursToReset / 24) + "d " + Math.floor(hoursToReset % 24) + "h left");
   const nDone = WEEKLY.filter(weeklyDone).length;
