@@ -416,6 +416,27 @@ const WEEKLY = [];
         expires, is removed, or becomes unavailable when Season 1 ends.
      2. STILL COLLECTABLE IN SEASON 2 — soft:true rows. The notice says it carries
         over, stays usable, or is mailed to you. */
+/* Season-crop seed counter (Homeland tab).
+     minutes    grow time per seed. 40 is the in-game crop card for both crops;
+                sources: aniimoverse.com/guides/wonder-night-home-season and
+                aniimotools.dev/systems/homeland/home-season (checked Dec 2).
+     plots      plots kept running per crop
+     craftDays  days held back at the end of the season for crafting
+     beans      Weird Jelly Beans per seed */
+const SEEDS = { minutes:40, plots:1, craftDays:2, beans:4 };
+const PLANT_END = new Date(new Date(BANNER.end) - SEEDS.craftDays * 86400000);
+function seedNote(){
+  const perDay = Math.round(SEEDS.plots * 1440 / SEEDS.minutes);
+  const left   = Math.max(0, Math.ceil((PLANT_END - Date.now()) / 60000 / SEEDS.minutes) * SEEDS.plots);
+  const until  = PLANT_END.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " +
+                 PLANT_END.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  if (!left) return "The planting window has closed. Craft with what you've harvested.";
+  return "About " + perDay + " seeds of each a day (one every " + SEEDS.minutes + " minutes per plot, " +
+    perDay * 2 * SEEDS.beans + " Weird Jelly Beans a day for both). To run until " + until +
+    " you need about " + left + " Magic Pumpkin Seeds and " + left + " Memory Lanternfruit Seeds from now. " +
+    "Lag can only lower that. Planting stops " + SEEDS.craftDays + " days early to leave time for season crafts.";
+}
+
 const TASKS = [
 
   // ==========================================================================
@@ -494,9 +515,16 @@ const TASKS = [
     group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:3,
     note:"Unsubmitted season orders are removed after the wrap-up." },
 
-  { title:"Start your last season-exclusive crops and processing",
-    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:2,
-    note:"Anything growing or processing finishes its current cycle, then production stops." },
+  // Seed counter. The Homeland replants on its own, so the number is simply how
+  // many 40-minute cycles fit between now and the planting cutoff. See SEEDS above.
+  { title:"Keep 1 plot each of Magic Pumpkin and Memory Lanternfruit growing",
+    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:0,
+    deadline:PLANT_END.toISOString(),
+    note:seedNote },
+
+  { title:"Turn the harvest into season crafts",
+    group:"Going away with Season 1", tab:"Homeland", type:"unique", startBy:SEEDS.craftDays,
+    note:"The last " + SEEDS.craftDays + " days are for crafting. Anything already growing or processing finishes its current cycle, then production stops." },
 
   // ==========================================================================
   //  2. STILL COLLECTABLE IN SEASON 2 — soft rows, no deadline
@@ -765,7 +793,7 @@ function row(t, opts){
 
   if (t.note){
     const n = document.createElement("div");
-    n.className = "note"; n.textContent = t.note;
+    n.className = "note"; n.textContent = typeof t.note === "function" ? t.note() : t.note;
     body.appendChild(n);
   }
   if (opts.opens){
@@ -1054,7 +1082,7 @@ function renderWeekly(col){
     body.appendChild(title);
     if (t.note){
       const n = document.createElement("div");
-      n.className = "note"; n.textContent = t.note;
+      n.className = "note"; n.textContent = typeof t.note === "function" ? t.note() : t.note;
       body.appendChild(n);
     }
 
