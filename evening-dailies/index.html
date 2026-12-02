@@ -347,6 +347,7 @@ h3 {
 .event[data-urgency="crit"] .event-when b { color: var(--crit); }
 .event[data-urgency="closed"] h3, .event[data-urgency="closed"] .event-when b { color: var(--muted); }
 .event-hint { font-style: italic; font-size: 15px; color: var(--muted); margin: 4px 0 2px; }
+.event-hint a { color: var(--tone); text-underline-offset: 2px; }
 .tag {
   flex: none;
   margin-left: auto;
@@ -679,6 +680,12 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
   // Infinity Nikki community events: one-off tasks with deadlines (times are US Eastern)
   var EVENTS = [
+    { id: "academy", name: "Cicia Art Academy", close: "2027-01-05T00:00:00-07:00", closeLabel: "Ends Jan 5 (UTC-7)",
+      hint: 'Start with the <a href="https://infinitynikki.infoldgames.com/proj/en/SortingQuiz_K3mQ8v.html?source_entry=offical" target="_blank" rel="noopener">sorting quiz</a>. A new task goes up on the Task Board each week; 2 community points per weekly task.', items: [
+        { id: "ev-academy-quiz", text: "Take the sorting quiz, get your School and generate your acceptance letter" },
+        { id: "ev-academy-role", text: "Pick your School role in Discord" },
+        { id: "ev-week1-1", text: "Week 1, A New Chapter Begins: photo of a spot you love in the Cicia Art Academy area, posted with your thoughts on the new campus, story or gameplay" }
+      ]},
     { id: "sym", name: "Symphony of Memories", close: "2026-12-06T13:00:00-05:00",
       hint: "Any one stage counts as an entry. Put your UID in the post.", items: [
         { id: "ev-sym-1", text: "Stage 1, The First Note: describe Nikki in one word and share a treasured picture or story", open: "2026-11-23T13:00:00-05:00" },
@@ -761,17 +768,19 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   function paintEvents(now) {
     var soonest = 0;
     EVENTS.forEach(function (ev) {
-      var close = ms(ev.close), closed = now >= close, left = close - now;
+      var close = ev.close ? ms(ev.close) : 0, closed = close ? now >= close : false, left = close - now;
       var box = document.getElementById("event-" + ev.id);
-      box.setAttribute("data-urgency", closed ? "closed" : (left <= 86400000 ? "crit" : (left <= 3 * 86400000 ? "warn" : "ok")));
+      box.setAttribute("data-urgency", closed ? "closed" : (!close ? "ok" : (left <= 86400000 ? "crit" : (left <= 3 * 86400000 ? "warn" : "ok"))));
       var when = document.getElementById("when-" + ev.id);
-      var html = closed ? "<b>Closed</b> " + longDate(close) : "Closes " + longDate(close) + " &middot; <b>" + leftText(left) + " left</b>";
+      var html = !close ? "Deadline not posted" :
+        (closed ? "<b>Closed</b> " + (ev.closeLabel || longDate(close))
+                : (ev.closeLabel || "Closes " + longDate(close)) + " &middot; <b>" + leftText(left) + " left</b>");
       if (when.getAttribute("data-v") !== html) { when.innerHTML = html; when.setAttribute("data-v", html); }
-      if (!closed && (!soonest || close < soonest)) soonest = close;
+      if (close && !closed && (!soonest || close < soonest)) soonest = close;
       ev.items.forEach(function (it) {
         var input = document.getElementById(it.id);
         var on = !!evState.checks[it.id];
-        var opened = now >= ms(it.open);
+        var opened = it.open ? now >= ms(it.open) : true;
         var ended = closed || (it.until ? now >= ms(it.until) : false);
         var locked = !on && (!opened || ended);
         input.checked = on;
