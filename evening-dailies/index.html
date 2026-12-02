@@ -360,6 +360,8 @@ h3 {
   color: var(--muted);
 }
 .tag:empty { display: none; }
+.tag[data-u="warn"] { color: var(--gold); border-color: var(--gold); }
+.tag[data-u="crit"] { color: var(--crit); border-color: var(--crit); }
 li.locked .item { cursor: default; }
 li.locked .box, li.locked .text { opacity: .45; }
 
@@ -684,7 +686,7 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
       hint: 'Start with the <a href="https://infinitynikki.infoldgames.com/proj/en/SortingQuiz_K3mQ8v.html?source_entry=offical" target="_blank" rel="noopener">sorting quiz</a>. A new task goes up on the Task Board each week; 2 community points per weekly task.', items: [
         { id: "ev-academy-quiz", text: "Take the sorting quiz, get your School and generate your acceptance letter" },
         { id: "ev-academy-role", text: "Pick your School role in Discord" },
-        { id: "ev-week1-1", text: "Week 1, A New Chapter Begins: photo of a spot you love in the Cicia Art Academy area, posted with your thoughts on the new campus, story or gameplay" }
+        { id: "ev-week1-1", text: "Week 1, A New Chapter Begins: photo of a spot you love in the Cicia Art Academy area, posted with your thoughts on the new campus, story or gameplay", due: "2026-12-04T23:59:00-05:00" }
       ]},
     { id: "sym", name: "Symphony of Memories", close: "2026-12-06T13:00:00-05:00",
       hint: "Any one stage counts as an entry. Put your UID in the post.", items: [
@@ -792,7 +794,15 @@ main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
           else if (ended) tag = "closed";
           else if (it.until) tag = "until " + shortDate(ms(it.until));
         }
-        setText(document.getElementById("tag-" + it.id), tag);
+        var u = "";
+        if (!on && it.due && opened && !ended) { // your own cutoff: warns, never locks
+          var dl = ms(it.due) - now;
+          tag = dl <= 0 ? "overdue" : "due " + new Date(ms(it.due)).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric" });
+          u = dl <= 0 ? "crit" : (dl <= 86400000 ? "warn" : "");
+        }
+        var tagEl = document.getElementById("tag-" + it.id);
+        setText(tagEl, tag);
+        if (tagEl.getAttribute("data-u") !== u) tagEl.setAttribute("data-u", u);
       });
     });
     setText(document.getElementById("pill-" + EV_SEC), soonest ? "next: " + leftText(soonest - now) : "all closed");
